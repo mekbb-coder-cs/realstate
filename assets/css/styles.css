@@ -1,0 +1,156 @@
+* { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #ea580c; border-radius: 4px; }
+        
+        /* Hero parallax */
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.4) 50%, rgba(234,88,12,0.15) 100%),
+                        url('https://picsum.photos/seed/addisababa-skyline/1920/1080.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        /* Animated gradient border */
+        .gradient-border {
+            position: relative;
+            background: #171717;
+            border-radius: 16px;
+        }
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 17px;
+            background: linear-gradient(135deg, #ea580c, #f97316, #fb923c, #ea580c);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .gradient-border:hover::before {
+            opacity: 1;
+        }
+        
+        /* Counter animation */
+        .counter-value {
+            transition: all 0.3s;
+        }
+        
+        /* Testimonial card */
+        .testimonial-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(234, 88, 12, 0.15);
+        }
+        
+        /* Project card */
+        .project-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+        }
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        .project-card:hover .project-img {
+            transform: scale(1.08);
+        }
+        
+        /* Floating animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        .float-anim { animation: float 4s ease-in-out infinite; }
+        .float-anim-delay { animation: float 4s ease-in-out 1s infinite; }
+        .float-anim-delay2 { animation: float 4s ease-in-out 2s infinite; }
+        
+        /* Pulse glow */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(234, 88, 12, 0.2); }
+            50% { box-shadow: 0 0 40px rgba(234, 88, 12, 0.4); }
+        }
+        .pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+        
+        /* Marquee */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track { animation: marquee 30s linear infinite; }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        /* Toast notification */
+        .toast {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Video modal */
+        .video-modal {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .video-modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        /* Filter active state */
+        .filter-btn.active {
+            background: #ea580c;
+            color: white;
+            border-color: #ea580c;
+        }
+        
+        /* Progress bar animation */
+        .progress-fill {
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Stats counter */
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* App mockup */
+        .phone-mockup {
+            background: linear-gradient(145deg, #262626, #171717);
+            border: 2px solid #404040;
+            border-radius: 32px;
+            padding: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+        
+        /* Section reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }

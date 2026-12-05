@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayat Real Estate — Trust, Innovation & Excellence in Addis Ababa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            200: '#fed7aa',
+                            300: '#fdba74',
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                            900: '#7c2d12',
+                        },
+                        dark: {
+                            900: '#0a0a0a',
+                            800: '#171717',
+                            700: '#262626',
+                            600: '#404040',
+                            500: '#525252',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #ea580c; border-radius: 4px; }
+        
+        /* Hero parallax */
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.4) 50%, rgba(234,88,12,0.15) 100%),
+                        url('https://picsum.photos/seed/addisababa-skyline/1920/1080.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        /* Animated gradient border */
+        .gradient-border {
+            position: relative;
+            background: #171717;
+            border-radius: 16px;
+        }
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 17px;
+            background: linear-gradient(135deg, #ea580c, #f97316, #fb923c, #ea580c);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .gradient-border:hover::before {
+            opacity: 1;
+        }
+        
+        /* Counter animation */
+        .counter-value {
+            transition: all 0.3s;
+        }
+        
+        /* Testimonial card */
+        .testimonial-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(234, 88, 12, 0.15);
+        }
+        
+        /* Project card */
+        .project-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+        }
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        .project-card:hover .project-img {
+            transform: scale(1.08);
+        }
+        
+        /* Floating animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        .float-anim { animation: float 4s ease-in-out infinite; }
+        .float-anim-delay { animation: float 4s ease-in-out 1s infinite; }
+        .float-anim-delay2 { animation: float 4s ease-in-out 2s infinite; }
+        
+        /* Pulse glow */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(234, 88, 12, 0.2); }
+            50% { box-shadow: 0 0 40px rgba(234, 88, 12, 0.4); }
+        }
+        .pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+        
+        /* Marquee */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track { animation: marquee 30s linear infinite; }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        /* Toast notification */
+        .toast {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Video modal */
+        .video-modal {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .video-modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        /* Filter active state */
+        .filter-btn.active {
+            background: #ea580c;
+            color: white;
+            border-color: #ea580c;
+        }
+        
+        /* Progress bar animation */
+        .progress-fill {
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Stats counter */
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* App mockup */
+        .phone-mockup {
+            background: linear-gradient(145deg, #262626, #171717);
+            border: 2px solid #404040;
+            border-radius: 32px;
+            padding: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+        
+        /* Section reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-white">
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="flex items-center justify-between py-5">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 bg-brand-600 rounded-lg flex items-center justify-center group-hover:bg-brand-500 transition-colors">
+                        <i data-lucide="building-2" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold tracking-tight">AYAT</span>
+                        <span class="text-brand-500 text-xl font-bold"> Real Estate</span>
+                    </div>
+                </a>
+                
+                <!-- Desktop Nav -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#home" class="text-sm text-gray-300 hover:text-brand-500 transition-colors">Home</a>
+                    <a href="#about" class="text-sm text-gray-300 hover:text-brand-500 transition-colors">About</a>
+                    <a href="#projects" class="text-sm text-gray-300 hover:text-brand-500 transition-colors">Projects</a>
+                    <a href="#testimonials" class="text-sm text-gray-300 hover:text-brand-500 transition-colors">Testimonials</a>
+                    <a href="#app" class="text-sm text-gray-300 hover:text-brand-500 transition-colors">App</a>
+                    <a href="#contact" class="text-sm text-gray-300 hover:text-brand-500 transition-colors">Contact</a>
+                </div>
+                
+                <!-- CTA + Mobile Toggle -->
+                <div class="flex items-center gap-4">
+                    <a href="#contact" class="hidden md:inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-500 text-white px-6 py-2.5 rounded-full text-sm font-medium transition-all hover:shadow-lg hover:shadow-brand-600/20">
+                        <span>Get Started</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <button id="menuToggle" class="lg:hidden p-2 text-gray-300 hover:text-white">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-dark-900/98 backdrop-blur-xl">
+        <div class="flex items-center justify-between p-6">
+            <span class="text-xl font-bold">AYAT <span class="text-brand-500">Real Estate</span></span>
+            <button id="menuClose" class="p-2 text-gray-300 hover:text-white">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <div class="flex flex-col items-center justify-center gap-8 pt-20">
+            <a href="#home" class="mobile-link text-2xl font-light text-gray-300 hover:text-brand-500 transition-colors">Home</a>
+            <a href="#about" class="mobile-link text-2xl font-light text-gray-300 hover:text-brand-500 transition-colors">About</a>
+            <a href="#projects" class="mobile-link text-2xl font-light text-gray-300 hover:text-brand-500 transition-colors">Projects</a>
+            <a href="#testimonials" class="mobile-link text-2xl font-light text-gray-300 hover:text-brand-500 transition-colors">Testimonials</a>
+            <a href="#app" class="mobile-link text-2xl font-light text-gray-300 hover:text-brand-500 transition-colors">App</a>
+            <a href="#contact" class="mobile-link text-2xl font-light text-gray-300 hover:text-brand-500 transition-colors">Contact</a>
+            <a href="#contact" class="mt-4 bg-brand-600 text-white px-8 py-3 rounded-full font-medium">Get Started</a>
+        </div>
+    </div>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="home" class="hero-bg relative min-h-screen flex items-center">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-r from-dark-900/90 via-dark-900/60 to-dark-900/30"></div>
+        
+        <!-- Floating elements -->
+        <div class="absolute top-32 right-20 hidden lg:block float-anim">
+            <div class="w-20 h-20 rounded-2xl bg-brand-600/10 backdrop-blur-sm border border-brand-600/20 flex items-center justify-center">
+                <i data-lucide="home" class="w-8 h-8 text-brand-500"></i>
+            </div>
+        </div>
+        <div class="absolute bottom-40 right-40 hidden lg:block float-anim-delay">
+            <div class="w-16 h-16 rounded-xl bg-brand-600/10 backdrop-blur-sm border border-brand-600/20 flex items-center justify-center">
+                <i data-lucide="shield-check" class="w-6 h-6 text-brand-400"></i>
+            </div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 pt-32 pb-20">
+            <div class="max-w-3xl">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/10 rounded-full px-4 py-2 mb-8">
+                    <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                    <span class="text-sm text-gray-300">Now Selling — Phase 3 Apartments</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight mb-6">
+                    Building Trust,<br>
+                    <span class="text-brand-500">Delivering</span><br>
+                    Excellence
+                </h1>
+                
+                <p class="text-lg md:text-xl text-gray-400 leading-relaxed max-w-xl mb-10">
+                    Ayat Real Estate blends trust, innovation, and excellence to deliver superior real estate projects in Addis Ababa, Ethiopia. Your dream home becomes a reality.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#projects" class="inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-500 text-white px-8 py-4 rounded-full text-sm font-semibold transition-all hover:shadow-xl hover:shadow-brand-600/20 group">
+                        <span>Explore Projects</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <button id="playVideoBtn" class="inline-flex items-center justify-center gap-3 bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/15 text-white px-8 py-4 rounded-full text-sm font-medium transition-all group">
+                        <div class="w-8 h-8 rounded-full bg-brand-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="play" class="w-3 h-3 text-white ml-0.5"></i>
+                        </div>
+                        <span>Watch Video</span>
+                    </button>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-8 mt-16 pt-8 border-t border-white/10">
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold text-brand-500 counter" data-target="10">0</div>
+                        <div class="text-sm text-gray-500 mt-1">Years of Excellence</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold text-brand-500 counter" data-target="2500">0</div>
+                        <div class="text-sm text-gray-500 mt-1">Units Delivered</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold text-brand-500 counter" data-target="98">0</div>
+                        <div class="text-sm text-gray-500 mt-1">% Client Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-xs text-gray-500">Scroll</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500"></i>
+        </div>
+    </section>
+
+    <!-- ===== WHY CHOOSE AYAT ===== -->
+    <section class="relative py-24 bg-dark-900 overflow-hidden">
+        <!-- Background decoration -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-brand-600/5 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 md:px-12 reveal">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 bg-brand-600/10 rounded-full px-4 py-2 mb-4">
+                    <i data-lucide="award" class="w-4 h-4 text-brand-500"></i>
+                    <span class="text-sm text-brand-400 font-medium">Why Choose Ayat</span>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">
+                    Leading with <span class="text-brand-500">Trust</span>, Financial Strength,<br class="hidden md:block"> and Cutting-Edge Design
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Backed by a strong financial foundation and cutting-edge designs, we ensure the highest quality in every development we undertake in Addis Ababa, Ethiopia.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Trust -->
+                <div class="gradient-border p-8 rounded-2xl group cursor-pointer">
+                    <div class="w-14 h-14 bg-brand-600/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-600/20 transition-colors">
+                        <i data-lucide="shield-check" class="w-7 h-7 text-brand-500"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Trusted Partner</h3>
+                    <p class="text-gray-400 leading-relaxed">A decade of trust built on transparent dealings, on-time delivery, and unmatched customer service in Ethiopia's real estate market.</p>
+                    <div class="mt-6 flex items-center gap-2 text-brand-500 text-sm font-medium group-hover:gap-3 transition-all">
+                        <span>Learn More</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                
+                <!-- Financial Strength -->
+                <div class="gradient-border p-8 rounded-2xl group cursor-pointer">
+                    <div class="w-14 h-14 bg-brand-600/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-600/20 transition-colors">
+                        <i data-lucide="trending-up" class="w-7 h-7 text-brand-500"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Financial Strength</h3>
+                    <p class="text-gray-400 leading-relaxed">Strong financial backing ensures every project is completed on time and to the highest standards, giving investors peace of mind.</p>
+                    <div class="mt-6 flex items-center gap-2 text-brand-500 text-sm font-medium group-hover:gap-3 transition-all">
+                        <span>Learn More</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                
+                <!-- Design -->
+                <div class="gradient-border p-8 rounded-2xl group cursor-pointer">
+                    <div class="w-14 h-14 bg-brand-600/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-600/20 transition-colors">
+                        <i data-lucide="palette" class="w-7 h-7 text-brand-500"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Cutting-Edge Design</h3>
+                    <p class="text-gray-400 leading-relaxed">Innovative architectural designs that blend modern aesthetics with functional living spaces, setting new benchmarks in Addis Ababa.</p>
+                    <div class="mt-6 flex items-center gap-2 text-brand-500 text-sm font-medium group-hover:gap-3 transition-all">
+                        <span>Learn More</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT US ===== -->
+    <section id="about" class="py-24 bg-dark-800 relative overflow-hidden">
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-brand-600/5 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Image Side -->
+                <div class="relative reveal">
+                    <div class="relative rounded-2xl overflow-hidden">
+                        <img src="https://picsum.photos/seed/luxury-apartment-addis/700/500.jpg" alt="Ayat Real Estate" class="w-full h-[500px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900/60 to-transparent"></div>
+                    </div>
+                    
+                    <!-- Floating badge -->
+                    <div class="absolute -bottom-6 -right-6 md:right-8 bg-brand-600 text-white p-6 rounded-2xl shadow-2xl pulse-glow">
+                        <div class="text-3xl font-bold">10+</div>
+                        <div class="text-sm opacity-90">Years of<br>Excellence</div>
+                    </div>
+                    
+                    <!-- Small image overlay -->
+                    <div class="absolute -top-4 -left-4 w-32 h-32 rounded-xl overflow-hidden border-4 border-dark-800 shadow-xl hidden md:block">
+                        <img src="https://picsum.photos/seed/ethiopia-construction/200/200.jpg" alt="Construction" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                
+                <!-- Content Side -->
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 bg-brand-600/10 rounded-full px-4 py-2 mb-6">
+                        <i data-lucide="info" class="w-4 h-4 text-brand-500"></i>
+                        <span class="text-sm text-brand-400 font-medium">About Us</span>
+                    </div>
+                    
+                    <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-6">
+                        A Decade of<br><span class="text-brand-500">Excellence</span> and Innovation
+                    </h2>
+                    
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        We are proud to share our vision for the future, building on 10 years of success and unparalleled experience. At Ayat Real Estate, we are dedicated to transforming the real estate sector through our unwavering commitment to "Design, Build, and Deliver."
+                    </p>
+                    
+                    <p class="text-gray-400 leading-relaxed mb-8">
+                        Our approach goes beyond traditional practices; we develop, acquire, and manage properties with the utmost precision and care. Our goal is to provide an exceptional buying experience, ensuring every customer finds not just a house, but a home.
+                    </p>
+                    
+                    <!-- Features list -->
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-600/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                            </div>
+                            <span class="text-sm text-gray-300">Premium Locations</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-600/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                            </div>
+                            <span class="text-sm text-gray-300">On-Time Delivery</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-600/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                            </div>
+                            <span class="text-sm text-gray-300">Quality Materials</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-brand-600/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check" class="w-4 h-4 text-brand-500"></i>
+                            </div>
+                            <span class="text-sm text-gray-300">Modern Design</span>
+                        </div>
+                    </div>
+                    
+                    <a href="#projects" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-500 text-white px-8 py-3.5 rounded-full text-sm font-semibold transition-all hover:shadow-lg hover:shadow-brand-600/20 group">
+                        <span>Explore Our Projects</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS SECTION ===== -->
+    <section id="projects" class="py-24 bg-dark-900 relative">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-12 reveal">
+                <div class="inline-flex items-center gap-2 bg-brand-600/10 rounded-full px-4 py-2 mb-4">
+                    <i data-lucide="building" class="w-4 h-4 text-brand-500"></i>
+                    <span class="text-sm text-brand-400 font-medium">Our Projects</span>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">
+                    Discover Our <span class="text-brand-500">Projects</span>
+                </h2>
+                <p class="text-gray-400 max-w-xl mx-auto">Explore our portfolio of residential and commercial properties across Addis Ababa, Ethiopia.</p>
+            </div>
+            
+            <!-- Search & Filter Bar -->
+            <div class="bg-dark-800 border border-dark-700 rounded-2xl p-4 md:p-6 mb-10 reveal">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <!-- Search -->
+                    <div class="flex-1 relative">
+                        <i data-lucide="search" class="w-5 h-5 text-gray-500 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="searchInput" placeholder="Search projects..." class="w-full bg-dark-700 border border-dark-600 rounded-xl pl-12 pr-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-600 transition-colors">
+                    </div>
+                    
+                    <!-- Filters -->
+                    <div class="flex flex-wrap gap-3">
+                        <select id="typeFilter" class="bg-dark-700 border border-dark-600 rounded-xl px-4 py-3 text-sm text-gray-300 focus:outline-none focus:border-brand-600 cursor-pointer">
+                            <option value="all">All Types</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="villa">Villa</option>
+                            <option value="commercial">Commercial</option>
+                        </select>
+                        
+                        <select id="locationFilter" class="bg-dark-700 border border-dark-600 rounded-xl px-4 py-3 text-sm text-gray-300 focus:outline-none focus:border-brand-600 cursor-pointer">
+                            <option value="all">All Locations</option>
+                            <option value="bole">Bole</option>
+                            <option value="cmc">CMC</option>
+                            <option value="ayat">Ayat</option>
+                            <option value="saris">Saris</option>
+                        </select>
+                        
+                        <select id="statusFilter" class="bg-dark-700 border border-dark-600 rounded-xl px-4 py-3 text-sm text-gray-300 focus:outline-none focus:border-brand-600 cursor-pointer">
+                            <option value="all">All Status</option>
+                            <option value="ready">Ready to Move</option>
+                            <option value="under-construction">Under Construction</option>
+                            <option value="upcoming">Upcoming</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Project Grid -->
+            <div id="projectGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="project-card rounded-2xl overflow-hidden bg-dark-800 border border-dark-700 cursor-pointer" data-type="apartment" data-location="bole" data-status="under-construction" data-name="ayat centrum">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://picsum.photos/seed/centrum-tower/600/400.jpg" alt="Ayat Centrum" class="project-img w-full h-full object-cover transition-transform duration-700">
+                        <div class="project-overlay absolute inset-0 bg-brand-600/20 flex items-center justify-center opacity-0 transition-opacity duration-300">
+                            <span class="bg-white text-dark-900 px-6 py-2 rounded-full text-sm font-semibold">View Details</span>
+                        </div>
+                        <div class="absolute top-4 left-4 bg-brand-600 text-white text-xs font-semibold px-3 py-1 rounded-full">Under Construction</div>
+                        <div class="absolute top-4 right-4 bg-dark-900/80 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">Bole</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2">Ayat Centrum</h3>
+                        <p class="text-gray-400 text-sm mb-4">Premium mixed-use development in the heart of Bole with world-class amenities.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4 text-sm text-gray-500">
+                                <span class="flex items-center gap-1"><i data-lucide="bed-double" class="w-4 h-4"></i> 2-3 BR</span>
+                                <span class="flex items-center gap-1"><i data-lucide="maximize" class="w-4 h-4"></i> 85-145 m²</span>
+                            </div>
+                            <span class="text-brand-500 font-semibold text-sm">From 5.2M ETB</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card rounded-2xl overflow-hidden bg-dark-800 border border-dark-700 cursor-pointer" data-type="apartment" data-location="ayat" data-status="ready" data-name="ayat sunrise apartments">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://picsum.photos/seed/sunrise-apartments/600/400.jpg" alt="Ayat Sunrise" class="project-img w-full h-full object-cover transition-transform duration-700">
+                        <div class="project-overlay absolute inset-0 bg-brand-600/20 flex items-center justify-center opacity-0 transition-opacity duration-300">
+                            <span class="bg-white text-dark-900 px-6 py-2 rounded-full text-sm font-semibold">View Details</span>
+                        </div>
+                        <div class="absolute top-4 left-4 bg-green-500 text-white text-xs font-semibold px-3 py-1 rounded-full">Ready to Move</div>
+                        <div class="absolute top-4 right-4 bg-dark-900/80 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">Ayat</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2">Ayat Sunrise Apartments</h3>
+                        <p class="text-gray-400 text-sm mb-4">Luxury residential apartments with playground, gym, and 24/7 security.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4 text-sm text-gray-500">
+                                <span class="flex items-center gap-1"><i data-lucide="bed-double" class="w-4 h-4"></i> 1-3 BR</span>
+                                <span class="flex items-center gap-1"><i data-lucide="maximize" class="w-4 h-4"></i> 65-130 m²</span>
+                            </div>
+                            <span class="text-brand-500 font-semibold text-sm">From 3.8M ETB</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card rounded-2xl overflow-hidden bg-dark-800 border border-dark-700 cursor-pointer" data-type="villa" data-location="cmc" data-status="under-construction" data-name="ayat jember village">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://picsum.photos/seed/jember-villa/600/400.jpg" alt="Ayat Jember Village" class="project-img w-full h-full object-cover transition-transform duration-700">
+                        <div class="project-overlay absolute inset-0 bg-brand-600/20 flex items-center justify-center opacity-0 transition-opacity duration-300">
+                            <span class="bg-white text-dark-900 px-6 py-2 rounded-full text-sm font-semibold">View Details</span>
+                        </div>
+                        <div class="absolute top-4 left-4 bg-brand-600 text-white text-xs font-semibold px-3 py-1 rounded-full">Under Construction</div>
+                        <div class="absolute top-4 right-4 bg-dark-900/80 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">CMC</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2">Ayat Jember Village</h3>
+                        <p class="text-gray-400 text-sm mb-4">Exclusive villa community with private gardens, club house, and resort-style pool.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4 text-sm text-gray-500">
+                                <span class="flex items-center gap-1"><i data-lucide="bed-double" class="w-4 h-4"></i> 3-5 BR</span>
+                                <span class="flex items-center gap-1"><i data-lucide="maximize" class="w-4 h-4"></i> 200-380 m²</span>
+                            </div>
+                            <span class="text-brand-500 font-semibold text-sm">From 12M ETB</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="project-card rounded-2xl overflow-hidden bg-dark-800 border border-dark-700 cursor-pointer" data-type="apartment" data-location="bole" data-status="ready" data-name="ayat airport drive">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://picsum.photos/seed/airport-drive-apt/600/400.jpg" alt="Ayat Airport Drive" class="project-img w-full h-full object-cover transition-transform duration-700">
+                        <div class="project-overlay absolute inset-0 bg-brand-600/20 flex items-center justify-center opacity-0 transition-opacity duration-300">
+                            <span class="bg-white text-dark-900 px-6 py-2 rounded-full text-sm font-semibold">View Details</span>
+                        </div>
+                        <div class="absolute top-4 left-4 bg-green-500 text-white text-xs font-semibold px-3 py-1 rounded-full">Ready to Move</div>
+                        <div class="absolute top-4 right-4 bg-dark-900/80 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">Bole</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2">Ayat Airport Drive</h3>
+                        <p class="text-gray-400 text-sm mb-4">Contemporary apartments minutes from Bole International Airport with premium finishes.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4 text-sm text-gray-500">
+                                <span class="flex items-center gap-1"><i data-lucide="bed-double" class="w-4 h-4"></i> 2-4 BR</span>
+                                <span class="flex items-center gap-1"><i data-lucide="maximize" class="w-4 h-4"></i> 95-180 m²</span>
+                            </div>
+                            <span class="text-brand-500 font-semibold text-sm">From 6.5M ETB</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 5 -->
+                <div class="project-card rounded-2xl overflow-hidden bg-dark-800 border border-dark-700 cursor-pointer" data-type="commercial" data-location="bole" data-status="upcoming" data-name="ayat business tower">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://picsum.photos/seed/business-tower-addis/600/400.jpg" alt="Ayat Business Tower" class="project-img w-full h-full object-cover transition-transform duration-700">
+                        <div class="project-overlay absolute inset-0 bg-brand-600/20 flex items-center justify-center opacity-0 transition-opacity duration-300">
+                            <span class="bg-white text-dark-900 px-6 py-2 rounded-full text-sm font-semibold">View Details</span>
+                        </div>
+                        <div class="absolute top-4 left-4 bg-blue-500 text-white text-xs font-semibold px-3 py-1 rounded-full">Upcoming</div>
+                        <div class="absolute top-4 right-4 bg-dark-900/80 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">Bole</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2">Ayat Business Tower</h3>
+                        <p class="text-gray-400 text-sm mb-4">Grade A office spaces and retail in Addis Ababa's premier business district.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4 text-sm text-gray-500">
+                                <span class="flex items-center gap-1"><i data-lucide="building-2" class="w-4 h-4"></i> Office</span>
+                                <span class="flex items-center gap-1"><i data-lucide="maximize" class="w-4 h-4"></i> 50-300 m²</span>
+                            </div>
+                            <span class="text-brand-500 font-semibold text-sm">From 8M ETB</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 6 -->
+                <div class="project-card rounded-2xl overflow-hidden bg-dark-800 border border-dark-700 cursor-pointer" data-type="villa" data-location="saris" data-status="under-construction" data-name="ayat oasis">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://picsum.photos/seed/oasis-villa-ethiopia/600/400.jpg" alt="Ayat Oasis" class="project-img w-full h-full object-cover transition-transform duration-700">
+                        <div class="project-overlay absolute inset-0 bg-brand-600/20 flex items-center justify-center opacity-0 transition-opacity duration-300">
+                            <span class="bg-white text-dark-900 px-6 py-2 rounded-full text-sm font-semibold">View Details</span>
+                        </div>
+                        <div class="absolute top-4 left-4 bg-brand-600 text-white text-xs font-semibold px-3 py-1 rounded-full">Under Construction</div>
+                        <div class="absolute top-4 right-4 bg-dark-900/80 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">Saris</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold mb-2">Ayat Oasis</h3>
+                        <p class="text-gray-400 text-sm mb-4">Tranquil villa community with lush green spaces, jogging tracks, and family amenities.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4 text-sm text-gray-500">
+                                <span class="flex items-center gap-1"><i data-lucide="bed-double" class="w-4 h-4"></i> 4-6 BR</span>
+                                <span class="flex items-center gap-1"><i data-lucide="maximize" class="w-4 h-4"></i> 250-450 m²</span>
+                            </div>
+                            <span class="text-brand-500 font-semibold text-sm">From 15M ETB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- No results message -->
+            <div id="noResults" class="hidden text-center py-16">
+                <i data-lucide="search-x" class="w-16 h-16 text-gray-600 mx-auto mb-4"></i>
+                <h3 class="text-xl font-semibold text-gray-400 mb-2">No Projects Found</h3>
+                <p class="text-gray-500">Try adjusting your search or filters</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONSTRUCTION UPDATES ===== -->
+    <section class="py-24 bg-dark-800 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-12 reveal">
+                <div class="inline-flex items-center gap-2 bg-brand-600/10 rounded-full px-4 py-2 mb-4">
+                    <i data-lucide="hard-hat" class="w-4 h-4 text-brand-500"></i>
+                    <span class="text-sm text-brand-400 font-medium">Construction Updates</span>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">
+                    Track Our <span class="text-brand-500">Progress</span>
+                </h2>
+                <p class="text-gray-400 max-w-xl mx-auto">Stay updated with real-time construction progress on all our active projects.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6 reveal">
+                <!-- Update 1 -->
+                <div class="bg-dark-900 border border-dark-700 rounded-2xl p-6 hover:border-brand-600/30 transition-colors">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="text-lg font-semibold">Ayat Centrum</h3>
+                            <p class="text-sm text-gray-500">Bole, Addis Ababa</p>
+                        </div>
+                        <span class="text-brand-500 font-bold text-2xl">65%</span>
+                    </div>
+                    <div class="w-full bg-dark-700 rounded-full h-3 mb-4">
+                        <div class="progress-fill bg-gradient-to-r from-brand-600 to-brand-400 h-3 rounded-full" style="width: 0%" data-width="65%"></div>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-gray-400">
+                        <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-4 h-4"></i> Updated: Dec 2024</span>
+                        <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4"></i> ETD: Q2 2025</span>
+                    </div>
+                </div>
+                
+                <!-- Update 2 -->
+                <div class="bg-dark-900 border border-dark-700 rounded-2xl p-6 hover:border-brand-600/30 transition-colors">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="text-lg font-semibold">Ayat Jember Village</h3>
+                            <p class="text-sm text-gray-500">CMC, Addis Ababa</p>
+                        </div>
+                        <span class="text-brand-500 font-bold text-2xl">42%</span>
+                    </div>
+                    <div class="w-full bg-dark-700 rounded-full h-3 mb-4">
+                        <div class="progress-fill bg-gradient-to-r from-brand-600 to-brand-400 h-3 rounded-full" style="width: 0%" data-width="42%"></div>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-gray-400">
+                        <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-4 h-4"></i> Updated: Dec 2024</span>
+                        <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4"></i> ETD: Q4 2025</span>
+                    </div>
+                </div>
+                
+                <!-- Update 3 -->
+                <div class="bg-dark-900 border border-dark-700 rounded-2xl p-6 hover:border-brand-600/30 transition-colors">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="text-lg font-semibold">Ayat Oasis</h3>
+                            <p class="text-sm text-gray-500">Saris, Addis Ababa</p>
+                        </div>
+                        <span class="text-brand-500 font-bold text-2xl">28%</span>
+                    </div>
+                    <div class="w-full bg-dark-700 rounded-full h-3 mb-4">
+                        <div class="progress-fill bg-gradient-to-r from-brand-600 to-brand-400 h-3 rounded-full" style="width: 0%" data-width="28%"></div>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-gray-400">
+                        <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-4 h-4"></i> Updated: Dec 2024</span>
+                        <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4"></i> ETD: Q1 2026</span>
+                    </div>
+                </div>
+                
+                <!-- Update 4 -->
+                <div class="bg-dark-900 border border-dark-700 rounded-2xl p-6 hover:border-brand-600/30 transition-colors">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="text-lg font-semibold">Ayat Business Tower</h3>
+                            <p class="text-sm text-gray-500">Bole, Addis Ababa</p>
+                        </div>
+                        <span class="text-brand-500 font-bold text-2xl">10%</span>
+                    </div>
+                    <div class="w-full bg-dark-700 rounded-full h-3 mb-4">
+                        <div class="progress-fill bg-gradient-to-r from-brand-600 to-brand-400 h-3 rounded-full" style="width: 0%" data-width="10%"></div>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-gray-400">
+                        <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-4 h-4"></i> Updated: Dec 2024</span>
+                        <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4"></i> ETD: Q3 2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section id="testimonials" class="py-24 bg-dark-900 relative overflow-hidden">
+        <div class="absolute top-20 right-0 w-96 h-96 bg-brand-600/5 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-flex items-center gap-2 bg-brand-600/10 rounded-full px-4 py-2 mb-4">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-brand-500"></i>
+                    <span class="text-sm text-brand-400 font-medium">Testimonials</span>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">
+                    What Our <span class="text-brand-500">Clients</span> Say
+                </h2>
+                <p class="text-gray-400 max-w-xl mx-auto">Hear from our satisfied homeowners and investors from around the world.</p>
+            </div>
+            
+            <!-- Testimonial Carousel -->
+            <div class="relative">
+                <div id="testimonialContainer" class="overflow-hidden">
+                    <div id="testimonialTrack" class="flex transition-transform duration-500" style="transform: translateX(0)">
+                        <!-- Testimonial 1 -->
+                        <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                            <div class="testimonial-card bg-dark-800 border border-dark-700 rounded-2xl p-8 h-full">
+                                <div class="flex items-center gap-1 mb-4">
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                </div>
+                                <p class="text-gray-300 leading-relaxed mb-6">"As a mother of six, I lived in England for years but recently returned to Ethiopia. I bought my home from Ayat Real Estate and am now purchasing a commercial property. The amenities, especially the playground for my kids, are wonderful. They've truly enhanced our quality of life."</p>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-brand-600/20 flex items-center justify-center">
+                                        <span class="text-brand-500 font-bold">MB</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold">Mimi Bedaso</div>
+                                        <div class="text-sm text-gray-500">Ayat Sunrise Apartments</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 2 -->
+                        <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                            <div class="testimonial-card bg-dark-800 border border-dark-700 rounded-2xl p-8 h-full">
+                                <div class="flex items-center gap-1 mb-4">
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                </div>
+                                <p class="text-gray-300 leading-relaxed mb-6">"I've lived in Melbourne, Australia, for 33 years. I had a desire to buy a house in Ethiopia and found Ayat Real Estate. I bought an apartment at their Airport Drive site and am very happy with my purchase. My connection with the sales consultants has been excellent."</p>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-brand-600/20 flex items-center justify-center">
+                                        <span class="text-brand-500 font-bold">WE</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold">Wondessen Eshetu</div>
+                                        <div class="text-sm text-gray-500">Ayat Airport Drive</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 3 -->
+                        <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                            <div class="testimonial-card bg-dark-800 border border-dark-700 rounded-2xl p-8 h-full">
+                                <div class="flex items-center gap-1 mb-4">
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                </div>
+                                <p class="text-gray-300 leading-relaxed mb-6">"We are from Virginia, USA. The treatment we received was exceptional—the sales consultants provided detailed explanations. Initially, we planned to buy one house, but we ended up purchasing two! We are very happy and are ready to promote Ayat Real Estate in Virginia."</p>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-brand-600/20 flex items-center justify-center">
+                                        <span class="text-brand-500 font-bold">AD</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold">Maeza & Amare</div>
+                                        <div class="text-sm text-gray-500">Ayat Oasis</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 4 -->
+                        <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-3">
+                            <div class="testimonial-card bg-dark-800 border border-dark-700 rounded-2xl p-8 h-full">
+                                <div class="flex items-center gap-1 mb-4">
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400"></i>
+                                </div>
+                                <p class="text-gray-300 leading-relaxed mb-6">"I was the first client of Ayat Real Estate ten years ago. I bought my villa for 7.5 million birr, and after living there for six years, I sold it for 20 million birr. I also referred my friends. Now, I feel like part of the Ayat Real Estate family."</p>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-brand-600/20 flex items-center justify-center">
+                                        <span class="text-brand-500 font-bold">DM</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold">Daniel Moges</div>
+                                        <div class="text-sm text-gray-500">Ayat Jember Village</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Carousel Controls -->
+                <div class="flex items-center justify-center gap-4 mt-8">
+                    <button id="prevTestimonial" class="w-12 h-12 rounded-full border border-dark-600 flex items-center justify-center hover:bg-brand-600 hover:border-brand-600 transition-all">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <div id="testimonialDots" class="flex items-center gap-2">
+                        <button class="testimonial-dot w-3 h-3 rounded-full bg-brand-600 transition-all" data-index="0"></button>
+                        <button class="testimonial-dot w-3 h-3 rounded-full bg-dark-600 transition-all" data-index="1"></button>
+                    </div>
+                    <button id="nextTestimonial" class="w-12 h-12 rounded-full border border-dark-600 flex items-center justify-center hover:bg-brand-600 hover:border-brand-600 transition-all">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DIGITAL EXPERIENCE / APP SECTION ===== -->
+    <section id="app" class="py-24 bg-dark-800 relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brand-600/5 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Content -->
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 bg-brand-600/10 rounded-full px-4 py-2 mb-6">
+                        <i data-lucide="smartphone" class="w-4 h-4 text-brand-500"></i>
+                        <span class="text-sm text-brand-400 font-medium">A Digital Experience</span>
+                    </div>
+                    
+                    <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-6">
+                        Get Ready for the Ultimate<br><span class="text-brand-500">Property Management</span> Experience
+                    </h2>
+                    
+                    <p class="text-gray-400 leading-relaxed mb-8">
+                        Introducing Ayat Real Estate App: The new app that makes finding property listings easy and provides progress updates at your fingertips. Now you can manage your properties and stay updated, anytime, anywhere.
+                    </p>
+                    
+                    <!-- App Features -->
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center gap-3 bg-dark-900/50 border border-dark-700 rounded-xl p-4">
+                            <div class="w-10 h-10 rounded-lg bg-brand-600/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="hard-hat" class="w-5 h-5 text-brand-500"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold">Construction Updates</div>
+                                <div class="text-xs text-gray-500">Real-time progress</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 bg-dark-900/50 border border-dark-700 rounded-xl p-4">
+                            <div class="w-10 h-10 rounded-lg bg-brand-600/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="list" class="w-5 h-5 text-brand-500"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold">Property Listings</div>
+                                <div class="text-xs text-gray-500">Browse anytime</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 bg-dark-900/50 border border-dark-700 rounded-xl p-4">
+                            <div class="w-10 h-10 rounded-lg bg-brand-600/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="tag" class="w-5 h-5 text-brand-500"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold">Property Deals</div>
+                                <div class="text-xs text-gray-500">Exclusive offers</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 bg-dark-900/50 border border-dark-700 rounded-xl p-4">
+                            <div class="w-10 h-10 rounded-lg bg-brand-600/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="newspaper" class="w-5 h-5 text-brand-500"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold">Latest News</div>
+                                <div class="text-xs text-gray-500">Stay informed</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Download Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#" class="inline-flex items-center gap-3 bg-white text-dark-900 px-6 py-3.5 rounded-xl hover:bg-gray-100 transition-colors group">
+                            <i data-lucide="apple" class="w-7 h-7"></i>
+                            <div>
+                                <div class="text-[10px] uppercase tracking-wider opacity-60">Download on the</div>
+                                <div class="text-sm font-semibold -mt-0.5">App Store</div>
+                            </div>
+                        </a>
+                        <a href="#" class="inline-flex items-center gap-3 bg-white text-dark-900 px-6 py-3.5 rounded-xl hover:bg-gray-100 transition-colors group">
+                            <i data-lucide="play" class="w-7 h-7"></i>
+                            <div>
+                                <div class="text-[10px] uppercase tracking-wider opacity-60">Get it on</div>
+                                <div class="text-sm font-semibold -mt-0.5">Google Play</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Phone Mockup -->
+                <div class="flex justify-center reveal">
+                    <div class="phone-mockup w-[300px] float-anim">
+                        <div class="bg-dark-900 rounded-[22px] overflow-hidden">
+                            <!-- App header -->
+                            <div class="bg-brand-600 p-4">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="building-2" class="w-5 h-5 text-white"></i>
+                                        <span class="text-sm font-bold text-white">AYAT</span>
+                                    </div>
+                                    <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+                                        <i data-lucide="bell" class="w-4 h-4 text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <div class="text-white/70 text-xs">Welcome back,</div>
+                                    <div class="text-white font-semibold">Daniel M.</div>
+                                </div>
+                            </div>
+                            
+                            <!-- App content -->
+                            <div class="p-4 space-y-3">
+                                <div class="bg-dark-700 rounded-xl p-3">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-xs font-semibold text-white">Ayat Centrum</span>
+                                        <span class="text-xs text-brand-500">65%</span>
+                                    </div>
+                                    <div class="w-full bg-dark-600 rounded-full h-2">
+                                        <div class="bg-brand-500 h-2 rounded-full" style="width: 65%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-dark-700 rounded-xl p-3">
+                                    <div class="text-xs font-semibold text-white mb-2">My Properties</div>
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-10 h-10 rounded-lg bg-brand-600/10 flex items-center justify-center">
+                                            <i data-lucide="home" class="w-4 h-4 text-brand-500"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-xs text-white">Villa - Jember</div>
+                                            <div class="text-[10px] text-gray-500">3BR • 280m²</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-dark-700 rounded-xl p-3">
+                                    <div class="text-xs font-semibold text-white mb-2">Latest Deals</div>
+                                    <div class="text-[10px] text-gray-400">New apartments starting from 3.8M ETB</div>
+                                </div>
+                            </div>
+                            
+                            <!-- App nav -->
+                            <div class="absolute bottom-0 left-0 right-0 bg-dark-800 border-t border-dark-700 px-4 py-3 flex justify-around" style="position: relative;">
+                                <div class="flex flex-col items-center gap-1">
+                                    <i data-lucide="home" class="w-4 h-4 text-brand-500"></i>
+                                    <span class="text-[9px] text-brand-500">Home</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <i data-lucide="search" class="w-4 h-4 text-gray-500"></i>
+                                    <span class="text-[9px] text-gray-500">Search</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <i data-lucide="hard-hat" class="w-4 h-4 text-gray-500"></i>
+                                    <span class="text-[9px] text-gray-500">Updates</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <i data-lucide="user" class="w-4 h-4 text-gray-500"></i>
+                                    <span class="text-[9px] text-gray-500">Profile</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LATEST NEWS ===== -->
+    <section class="py-24 bg-dark-900 relative">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="flex items-end justify-between mb-12 reveal">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-brand-600/10 rounded-full px-4 py-2 mb-4">
+                        <i data-lucide="newspaper" class="w-4 h-4 text-brand-500"></i>
+                        <span class="text-sm text-brand-400 font-medium">Latest News</span>
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Stay <span class="text-brand-500">Informed</span></h2>
+                </div>
+                <a href="#" class="hidden md:inline-flex items-center gap-2 text-brand-500 text-sm font-medium hover:gap-3 transition-all">
+                    <span>View All</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 reveal">
+                <!-- News 1 -->
+                <article class="bg-dark-800 border border-dark-700 rounded-2xl overflow-hidden group hover:border-brand-600/30 transition-colors cursor-pointer">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://picsum.photos/seed/ethiopia-realestate-news/600/300.jpg" alt="News" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-brand-600 text-white text-xs font-semibold px-3 py-1 rounded-full">Industry</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-gray-500 mb-2">December 15, 2024</div>
+                        <h3 class="text-lg font-semibold mb-2 group-hover:text-brand-500 transition-colors">Ayat Real Estate Expands Portfolio with 3 New Projects in 2025</h3>
+                        <p class="text-gray-400 text-sm line-clamp-2">The company announces ambitious expansion plans including residential and commercial developments across Addis Ababa.</p>
+                    </div>
+                </article>
+                
+                <!-- News 2 -->
+                <article class="bg-dark-800 border border-dark-700 rounded-2xl overflow-hidden group hover:border-brand-600/30 transition-colors cursor-pointer">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://picsum.photos/seed/construction-progress/600/300.jpg" alt="News" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-green-500 text-white text-xs font-semibold px-3 py-1 rounded-full">Update</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-gray-500 mb-2">December 10, 2024</div>
+                        <h3 class="text-lg font-semibold mb-2 group-hover:text-brand-500 transition-colors">Ayat Centrum Reaches 65% Construction Milestone</h3>
+                        <p class="text-gray-400 text-sm line-clamp-2">The flagship Bole project is on track for Q2 2025 handover with structural work nearly complete.</p>
+                    </div>
+                </article>
+                
+                <!-- News 3 -->
+                <article class="bg-dark-800 border border-dark-700 rounded-2xl overflow-hidden group hover:border-brand-600/30 transition-colors cursor-pointer">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="https://picsum.photos/seed/diaspora-investment/600/300.jpg" alt="News" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-blue-500 text-white text-xs font-semibold px-3 py-1 rounded-full">Event</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-gray-500 mb-2">December 5, 2024</div>
+                        <h3 class="text-lg font-semibold mb-2 group-hover:text-brand-500 transition-colors">Diaspora Investment Summit: Exclusive Property Showcase in Washington DC</h3>
+                        <p class="text-gray-400 text-sm line-clamp-2">Join us for an exclusive event showcasing our latest projects with special diaspora pricing and payment plans.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="py-24 bg-dark-800 relative overflow-hidden">
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-brand-600/5 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Contact Info -->
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 bg-brand-600/10 rounded-full px-4 py-2 mb-6">
+                        <i data-lucide="mail" class="w-4 h-4 text-brand-500"></i>
+                        <span class="text-sm text-brand-400 font-medium">Contact Us</span>
+                    </div>
+                    
+                    <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-6">
+                        Let's Build Your<br><span class="text-brand-500">Dream Home</span>
+                    </h2>
+                    
+                    <p class="text-gray-400 leading-relaxed mb-10">
+                        Whether you're looking for residential or commercial properties in Ethiopia, we are the partner you can rely on for exceptional real estate services.
+                    </p>
+                    
+                    <!-- Contact Details -->
+                    <div class="space-y-6 mb-10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-600/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-brand-500"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold mb-1">Our Offices</div>
+                                <div class="text-sm text-gray-400">01 - Abyssinia Plaza, 12th floor, Bole Medhanialem</div>
+                                <div class="text-sm text-gray-400">02 - Bole Atlas, in front of Ethio Telecom</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-600/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5 text-brand-500"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold mb-1">Phone</div>
+                                <div class="text-sm text-gray-400">+251 11 667 8900</div>
+                                <div class="text-sm text-gray-400">+251 91 234 5678</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-600/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5 text-brand-500"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold mb-1">Email</div>
+                                <div class="text-sm text-gray-400">info@ayatrealestate.com</div>
+                                <div class="text-sm text-gray-400">sales@ayatrealestate.com</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="flex items-center gap-4">
+                        <a href="#" class="w-10 h-10 rounded-lg bg-dark-700 border border-dark-600 flex items-center justify-center hover:bg-brand-600 hover:border-brand-600 transition-all">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-lg bg-dark-700 border border-dark-600 flex items-center justify-center hover:bg-brand-600 hover:border-brand-600 transition-all">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-lg bg-dark-700 border border-dark-600 flex items-center justify-center hover:bg-brand-600 hover:border-brand-600 transition-all">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-lg bg-dark-700 border border-dark-600 flex items-center justify-center hover:bg-brand-600 hover:border-brand-600 transition-all">
+                            <i data-lucide="twitter" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="reveal">
+                    <form id="contactForm" class="bg-dark-900 border border-dark-700 rounded-2xl p-8">
+                        <h3 class="text-xl font-semibold mb-6">Send Us a Message</h3>
+                        
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="text-sm text-gray-400 mb-2 block">First Name *</label>
+                                <input type="text" required class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-600 transition-colors" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="text-sm text-gray-400 mb-2 block">Last Name *</label>
+                                <input type="text" required class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-600 transition-colors" placeholder="Doe">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="text-sm text-gray-400 mb-2 block">Email *</label>
+                            <input type="email" required class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-600 transition-colors" placeholder="john@example.com">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="text-sm text-gray-400 mb-2 block">Phone</label>
+                            <input type="tel" class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-600 transition-colors" placeholder="+251 91 234 5678">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="text-sm text-gray-400 mb-2 block">Interested In</label>
+                            <select class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 text-sm text-gray-300 focus:outline-none focus:border-brand-600 transition-colors cursor-pointer">
+                                <option>Residential Apartment</option>
+                                <option>Villa</option>
+                                <option>Commercial Property</option>
+                                <option>Investment Opportunity</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="text-sm text-gray-400 mb-2 block">Message</label>
+                            <textarea rows="4" class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-600 transition-colors resize-none" placeholder="Tell us about your requirements..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-brand-600 hover:bg-brand-500 text-white py-4 rounded-xl font-semibold transition-all hover:shadow-lg hover:shadow-brand-600/20 flex items-center justify-center gap-2">
+                            <span>Send Message</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NEWSLETTER ===== -->
+    <section class="py-16 bg-dark-900 border-t border-dark-700">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="bg-gradient-to-r from-brand-600/20 to-brand-700/10 border border-brand-600/20 rounded-2xl p-8 md:p-12 text-center reveal">
+                <h3 class="text-2xl md:text-3xl font-bold mb-3">Stay Up to Date</h3>
+                <p class="text-gray-400 mb-6">Get news, inspirations, and events delivered to your inbox.</p>
+                <form id="newsletterForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                    <input type="email" required class="flex-1 bg-dark-900 border border-dark-600 rounded-full px-6 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-600 transition-colors" placeholder="Your Email Address">
+                    <button type="submit" class="bg-brand-600 hover:bg-brand-500 text-white px-8 py-3 rounded-full text-sm font-semibold transition-all whitespace-nowrap">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="py-16 bg-dark-900 border-t border-dark-700">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-brand-600 rounded-lg flex items-center justify-center">
+                            <i data-lucide="building-2" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <div>
+                            <span class="text-lg font-bold">AYAT</span>
+                            <span class="text-brand-500 text-lg font-bold"> Real Estate</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4">Blending trust, innovation, and excellence to deliver superior real estate projects in Addis Ababa, Ethiopia.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-9 h-9 rounded-lg bg-dark-700 flex items-center justify-center hover:bg-brand-600 transition-colors">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-dark-700 flex items-center justify-center hover:bg-brand-600 transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-dark-700 flex items-center justify-center hover:bg-brand-600 transition-colors">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-dark-700 flex items-center justify-center hover:bg-brand-600 transition-colors">
+                            <i data-lucide="twitter" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-sm text-gray-400 hover:text-brand-500 transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-sm text-gray-400 hover:text-brand-500 transition-colors">About Us</a></li>
+                        <li><a href="#projects" class="text-sm text-gray-400 hover:text-brand-500 transition-colors">Projects</a></li>
+                        <li><a href="#testimonials" class="text-sm text-gray-400 hover:text-brand-500 transition-colors">Testimonials</a></li>
+                        <li><a href="#contact" class="text-sm text-gray-400 hover:text-brand-500 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Projects -->
+                <div>
+                    <h4 class="font-semibold mb-4">Our Projects</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-brand-500 transition-colors">Ayat Centrum</a></li>
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-brand-500 transition-colors">Ayat Sunrise</a></li>
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-brand-500 transition-colors">Ayat Jember Village</a></li>
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-brand-500 transition-colors">Ayat Airport Drive</a></li>
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-brand-500 transition-colors">Ayat Oasis</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-semibold mb-4">Contact Us</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-brand-500 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-400">Abyssinia Plaza, 12th floor, Bole Medhanialem</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4 text-brand-500 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-400">+251 11 667 8900</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-brand-500 flex-shrink-0"></i>
+                            <span class="text-sm text-gray-400">info@ayatrealestate.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Bottom -->
+            <div class="pt-8 border-t border-dark-700 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-gray-500">© 2025 All rights reserved by Ayat Real Estate PLC.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-sm text-gray-500 hover:text-brand-500 transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-sm text-gray-500 hover:text-brand-500 transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== VIDEO MODAL ===== -->
+    <div id="videoModal" class="video-modal fixed inset-0 z-[70] bg-dark-900/95 backdrop-blur-xl flex items-center justify-center p-6">
+        <div class="relative w-full max-w-4xl">
+            <button id="closeVideoModal" class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-dark-700 flex items-center justify-center hover:bg-brand-600 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="aspect-video bg-dark-800 rounded-2xl flex items-center justify-center">
+                <div class="text-center">
+                    <div class="w-20 h-20 rounded-full bg-brand-600/20 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="play" class="w-8 h-8 text-brand-500 ml-1"></i>
+                    </div>
+                    <p class="text-gray-400">Project Video Placeholder</p>
+                    <p class="text-sm text-gray-600 mt-1">Connect your video source here</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST NOTIFICATION ===== -->
+    <div id="toast" class="toast fixed bottom-6 right-6 z-[80] bg-dark-800 border border-dark-600 rounded-xl p-4 flex items-center gap-3 shadow-2xl max-w-sm">
+        <div id="toastIcon" class="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i>
+        </div>
+        <div>
+            <div id="toastTitle" class="text-sm font-semibold">Success!</div>
+            <div id="toastMessage" class="text-xs text-gray-400">Your message has been sent.</div>
+        </div>
+        <button id="toastClose" class="ml-4 text-gray-500 hover:text-white">
+            <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+    </div>
+
+    <!-- ===== BACK TO TOP ===== -->
+    <button id="backToTop" class="fixed bottom-6 left-6 z-50 w-12 h-12 rounded-full bg-brand-600 text-white flex items-center justify-center shadow-lg opacity-0 pointer-events-none transition-all hover:bg-brand-500">
+        <i data-lucide="chevron-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // ===== NAVBAR SCROLL =====
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 80) {
+                navbar.classList.add('bg-dark-900/95', 'backdrop-blur-xl', 'border-b', 'border-dark-700');
+                navbar.querySelector('.py-5')?.classList.replace('py-5', 'py-3');
+            } else {
+                navbar.classList.remove('bg-dark-900/95', 'backdrop-blur-xl', 'border-b', 'border-dark-700');
+                navbar.querySelector('.py-3')?.classList.replace('py-3', 'py-5');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // ===== MOBILE MENU =====
+        const menuToggle = document.getElementById('menuToggle');
+        const menuClose = document.getElementById('menuClose');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuToggle.addEventListener('click', () => mobileMenu.classList.add('open'));
+        menuClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        });
+
+        // ===== COUNTER ANIMATION =====
+        const counters = document.querySelectorAll('.counter');
+        let counterStarted = false;
+        
+        function animateCounters() {
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    counter.textContent = Math.floor(current).toLocaleString() + (target === 98 ? '%' : '+');
+                }, 16);
+            });
+        }
+        
+        // Start counters when hero is visible
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !counterStarted) {
+                    counterStarted = true;
+                    animateCounters();
+                }
+            });
+        }, { threshold: 0.3 });
+        
+        heroObserver.observe(document.getElementById('home'));
+
+        // ===== REVEAL ON SCROLL =====
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ===== PROGRESS BARS =====
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const fills = entry.target.querySelectorAll('.progress-fill');
+                    fills.forEach(fill => {
+                        const width = fill.getAttribute('data-width');
+                        setTimeout(() => fill.style.width = width, 300);
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+        
+        document.querySelectorAll('.progress-fill').forEach(el => {
+            progressObserver.observe(el.closest('.bg-dark-900') || el.parentElement);
+        });
+
+        // ===== PROJECT SEARCH & FILTER =====
+        const searchInput = document.getElementById('searchInput');
+        const typeFilter = document.getElementById('typeFilter');
+        const locationFilter = document.getElementById('locationFilter');
+        const statusFilter = document.getElementById('statusFilter');
+        const projectGrid = document.getElementById('projectGrid');
+        const noResults = document.getElementById('noResults');
+        
+        function filterProjects() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const typeVal = typeFilter.value;
+            const locationVal = locationFilter.value;
+            const statusVal = statusFilter.value;
+            
+            const cards = projectGrid.querySelectorAll('.project-card');
+            let visibleCount = 0;
+            
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name') || '';
+                const type = card.getAttribute('data-type') || '';
+                const location = card.getAttribute('data-location') || '';
+                const status = card.getAttribute('data-status') || '';
+                
+                const matchSearch = !searchTerm || name.includes(searchTerm);
+                const matchType = typeVal === 'all' || type === typeVal;
+                const matchLocation = locationVal === 'all' || location === locationVal;
+                const matchStatus = statusVal === 'all' || status === statusVal;
+                
+                if (matchSearch && matchType && matchLocation && matchStatus) {
+                    card.style.display = '';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            noResults.classList.toggle('hidden', visibleCount > 0);
+        }
+        
+        searchInput.addEventListener('input', filterProjects);
+        typeFilter.addEventListener('change', filterProjects);
+        locationFilter.addEventListener('change', filterProjects);
+        statusFilter.addEventListener('change', filterProjects);
+
+        // ===== TESTIMONIAL CAROUSEL =====
+        const testimonialTrack = document.getElementById('testimonialTrack');
+        const prevBtn = document.getElementById('prevTestimonial');
+        const nextBtn = document.getElementById('nextTestimonial');
+        const dots = document.querySelectorAll('.testimonial-dot');
+        let currentSlide = 0;
+        
+        function getVisibleCards() {
+            if (window.innerWidth >= 1024) return 3;
+            if (window.innerWidth >= 768) return 2;
+            return 1;
+        }
+        
+        function getTotalSlides() {
+            const totalCards = 4;
+            const visible = getVisibleCards();
+            return Math.max(0, totalCards - visible);
+        }
+        
+        function updateCarousel() {
+            const visible = getVisibleCards();
+            const cardWidth = 100 / visible;
+            testimonialTrack.style.transform = `translateX(-${currentSlide * cardWidth}%)`;
+            
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('bg-brand-600', i === currentSlide);
+                dot.classList.toggle('bg-dark-600', i !== currentSlide);
+            });
+        }
+        
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < getTotalSlides()) {
+                currentSlide++;
+                updateCarousel();
+            }
+        });
+        
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateCarousel();
+            }
+        });
+        
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                currentSlide = parseInt(dot.getAttribute('data-index'));
+                updateCarousel();
+            });
+        });
+        
+        window.addEventListener('resize', updateCarousel);
+
+        // ===== VIDEO MODAL =====
+        const videoModal = document.getElementById('videoModal');
+        const playVideoBtn = document.getElementById('playVideoBtn');
+        const closeVideoModal = document.getElementById('closeVideoModal');
+        
+        playVideoBtn.addEventListener('click', () => videoModal.classList.add('active'));
+        closeVideoModal.addEventListener('click', () => videoModal.classList.remove('active'));
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) videoModal.classList.remove('active');
+        });
+
+        // ===== TOAST =====
+        const toast = document.getElementById('toast');
+        const toastClose = document.getElementById('toastClose');
+        
+        function showToast(title, message, type = 'success') {
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+            
+            const icon = document.getElementById('toastIcon');
+            if (type === 'success') {
+                icon.className = 'w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center flex-shrink-0';
+                icon.innerHTML = '<i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i>';
+            } else {
+                icon.className = 'w-10 h-10 rounded-lg bg-brand-600/10 flex items-center justify-center flex-shrink-0';
+                icon.innerHTML = '<i data-lucide="info" class="w-5 h-5 text-brand-500"></i>';
+            }
+            lucide.createIcons();
+            
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 5000);
+        }
+        
+        toastClose.addEventListener('click', () => toast.classList.remove('show'));
+
+        // ===== CONTACT FORM =====
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('Message Sent!', 'We\'ll get back to you within 24 hours.', 'success');
+            e.target.reset();
+        });
+
+        // ===== NEWSLETTER FORM =====
+        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('Subscribed!', 'You\'ll receive our latest news and updates.', 'info');
+            e.target.reset();
+        });
+
+        // ===== BACK TO TOP =====
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 600) {
+                backToTop.classList.remove('opacity-0', 'pointer-events-none');
+                backToTop.classList.add('opacity-100', 'pointer-events-auto');
+            } else {
+                backToTop.classList.add('opacity-0', 'pointer-events-none');
+                backToTop.classList.remove('opacity-100', 'pointer-events-auto');
+            }
+        });
+        
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===== SMOOTH SCROLL FOR NAV LINKS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===== KEYBOARD ACCESSIBILITY =====
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                videoModal.classList.remove('active');
+                mobileMenu.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>
